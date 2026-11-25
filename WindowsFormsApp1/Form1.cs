@@ -34,6 +34,7 @@ namespace WindowsFormsApp1
             string path = Environment.CurrentDirectory + @"\G代码.NC";
             //每个组件就是一个类，Name是其中一个属性，值为textBox1
             textBox1.Text = File.ReadAllText(path);
+            textBox3.Text = sender.ToString();
         }
         /// <summary>
         /// 显示X和Y按钮
@@ -48,6 +49,7 @@ namespace WindowsFormsApp1
             {
                 textBox2.AppendText(item.Value + "\r\n");
             }
+            textBox3.Text = sender.ToString();
         }
 
         private void button3_Click(object sender, EventArgs e)
