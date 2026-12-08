@@ -57,7 +57,7 @@ namespace Basic04_Function
 
     }
     //  event 关键字：给委托加把锁
-    class DownloaderEvent
+    /*class DownloaderEvent
     {
         // 加上 event 关键字，本质上就是被限制了的委托
         public event Action OnFinished;
@@ -66,7 +66,7 @@ namespace Basic04_Function
             // 模拟下载...
             OnFinished?.Invoke(); // 只有类内部（发布者）才能触发 Invoke
         }
-    }
+    }*/
 
     #region 事件的标准写法
     /*

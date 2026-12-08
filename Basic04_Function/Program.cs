@@ -13,6 +13,8 @@ namespace Basic04_Function
             //new Function_Delegate();
 
             new Function_Event();
+
+            Console.WriteLine(DateTime.Now.ToChineseDate());
         }
     }
 }

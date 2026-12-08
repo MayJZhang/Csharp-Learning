@@ -54,6 +54,10 @@ namespace Basic04_Function
             func += (a, b) => a + b;
             int num = func(2, 4);
             Console.WriteLine(num); //  6
+
+            int[] inputs = { -5, 2, 0, 12, 45 };
+            int sum = GetSum(inputs, x => x > 0);//委托实例作为参数
+            int sum2 = GetSum(inputs, x => x % 2 == 0);//可以委托不同处理方法
         }
         //微软直接内置委托，涵盖常用类型
         // Action 签名里无返回值的方法可用，泛型占位符全都是参数的类型
@@ -61,5 +65,19 @@ namespace Basic04_Function
         // Func 签名里有返回的方法使用，泛型占位符最后一个表示返回值的类型
         public Func<int, int, int> func = (a, b) => a * b;
 
+
+
+        public static int GetSum(int[] inputs, Func<int, bool> func = null)
+        {
+            int sum = 0;
+            foreach (var item in inputs)
+            {
+                if (func?.Invoke(item) ?? true)
+                {
+                    sum += item;
+                }
+            }
+            return sum;
+        }
     }
 }

@@ -47,6 +47,7 @@
     <Compile Include="Function_Delegate.cs" />
     <Compile Include="Function_Event.cs" />
     <Compile Include="Function_Exceptions.cs" />
+    <Compile Include="Function_Extensions.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

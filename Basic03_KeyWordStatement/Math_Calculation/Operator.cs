@@ -61,6 +61,13 @@ namespace Basic03_KeyWordStatement
             bool condition = new Random().NextDouble() > 0.5;
             int cond = condition ? 12 : 0; //condition为true，x为12，否则为0
             //条件运算符可以嵌套使用 a? b : (c? d : e) 但可读性较差，建议使用if-else语句代替。
+
+            // null合并运算符 ??
+            List<int> numbers = null;
+            // 如果左侧为空，则执行 ?? 右侧的语句
+            int a = numbers?.Count ?? 10 * cond;
+            // ??= 运算，numbers为null时执行右侧赋值操作（C#8以上支持此语法）
+            //numbers ??= new List<int>() { 1, 2, 3 };
             #endregion
 
             #region 位运算 >>、<<、&、^在上位机中的使用
