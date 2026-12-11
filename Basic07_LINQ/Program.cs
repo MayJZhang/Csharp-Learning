@@ -146,6 +146,11 @@ namespace Basic07_LINQ
                           group stu by Level into stugroups
                           from stugroup in stugroups
                           select stugroup;
+            foreach (var item in result9)
+            {
+                Console.Write($"结果：");
+                item.showInfo();
+            }
             var result10 = from stu in studentList3
                            group stu by stu.Major into gps
                            let Count = gps.Count()

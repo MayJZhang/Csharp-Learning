@@ -116,6 +116,7 @@
             this.btnParamThread.TabIndex = 7;
             this.btnParamThread.Text = "带参数的线程";
             this.btnParamThread.UseVisualStyleBackColor = true;
+            this.btnParamThread.Click += new System.EventHandler(this.btnParamThread_Click);
             // 
             // btnOpenThread
             // 
@@ -139,6 +140,7 @@
             this.btnParamsSend.TabIndex = 9;
             this.btnParamsSend.Text = "多个参数传递";
             this.btnParamsSend.UseVisualStyleBackColor = true;
+            this.btnParamsSend.Click += new System.EventHandler(this.btnParamsSend_Click);
             // 
             // btnSameTime
             // 
@@ -150,6 +152,7 @@
             this.btnSameTime.TabIndex = 10;
             this.btnSameTime.Text = "同时执行1到100\r\n和100到1";
             this.btnSameTime.UseVisualStyleBackColor = true;
+            this.btnSameTime.Click += new System.EventHandler(this.btnSameTime_Click);
             // 
             // btnChangeColor
             // 
