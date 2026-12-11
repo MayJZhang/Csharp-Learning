@@ -36,6 +36,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.btnChangeColor = new System.Windows.Forms.Button();
             this.lblDisplayState = new System.Windows.Forms.Label();
+            this.txtHttpJson = new System.Windows.Forms.TextBox();
+            this.btnHttpGet = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnSameTime
@@ -102,7 +104,7 @@
             // 
             this.btnChangeColor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnChangeColor.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btnChangeColor.Location = new System.Drawing.Point(1067, 665);
+            this.btnChangeColor.Location = new System.Drawing.Point(1182, 620);
             this.btnChangeColor.Name = "btnChangeColor";
             this.btnChangeColor.Size = new System.Drawing.Size(256, 137);
             this.btnChangeColor.TabIndex = 18;
@@ -120,11 +122,36 @@
             this.lblDisplayState.Text = "label3";
             this.lblDisplayState.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // txtHttpJson
+            // 
+            this.txtHttpJson.Location = new System.Drawing.Point(503, 645);
+            this.txtHttpJson.Multiline = true;
+            this.txtHttpJson.Name = "txtHttpJson";
+            this.txtHttpJson.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this.txtHttpJson.Size = new System.Drawing.Size(673, 449);
+            this.txtHttpJson.TabIndex = 20;
+            // 
+            // btnHttpGet
+            // 
+            this.btnHttpGet.BackColor = System.Drawing.Color.LightSeaGreen;
+            this.btnHttpGet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHttpGet.Font = new System.Drawing.Font("微软雅黑", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.btnHttpGet.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnHttpGet.Location = new System.Drawing.Point(556, 464);
+            this.btnHttpGet.Name = "btnHttpGet";
+            this.btnHttpGet.Size = new System.Drawing.Size(256, 137);
+            this.btnHttpGet.TabIndex = 21;
+            this.btnHttpGet.Text = "每日一言";
+            this.btnHttpGet.UseVisualStyleBackColor = false;
+            this.btnHttpGet.Click += new System.EventHandler(this.btnHttpGet_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1450, 863);
+            this.ClientSize = new System.Drawing.Size(1450, 1054);
+            this.Controls.Add(this.btnHttpGet);
+            this.Controls.Add(this.txtHttpJson);
             this.Controls.Add(this.lblDisplayState);
             this.Controls.Add(this.btnChangeColor);
             this.Controls.Add(this.btnSameTime);
@@ -150,6 +177,8 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnChangeColor;
         private System.Windows.Forms.Label lblDisplayState;
+        private System.Windows.Forms.TextBox txtHttpJson;
+        private System.Windows.Forms.Button btnHttpGet;
     }
 }
 

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -50,7 +51,7 @@ namespace 证明异步方法不卡界面
             txt1To100.Clear();
             txt100To1.Clear();
             await print1To100Async();
-            await Task.Delay(1000);
+            await Task.Delay(1000);//中间间隔一秒
             await print100To1Async();
             lblDisplayState.Text = "执行完毕";
         }
@@ -92,7 +93,7 @@ namespace 证明异步方法不卡界面
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The event data.</param>
-        private void btnChangeColor_Click(object sender, EventArgs e)
+        private async void btnChangeColor_Click(object sender, EventArgs e)
         {
             Random random = new Random();
             int red = random.Next(0, 256);
@@ -100,5 +101,43 @@ namespace 证明异步方法不卡界面
             int blue = random.Next(0, 256);
             this.BackColor = Color.FromArgb(red, green, blue);
         }
+
+        private async void btnHttpGet_Click(object sender, EventArgs e)
+        {
+            //防止重复点击
+            btnHttpGet.Enabled = false;
+            btnHttpGet.Text = "稍等……";
+            txtHttpJson.Clear();
+            try
+            {
+                //发起Http请求（异步），使用await，当前UI线程会被释放
+                string url = "https://v1.hitokoto.cn/";
+                string JsonResponse = await new HttpClient().GetStringAsync(url);
+
+                //请求完成后，代码会根据上下文自动切回UI线程
+
+                //解析Json
+                if (JsonResponse != null)
+                {
+                    txtHttpJson.AppendText(JsonResponse);
+                    btnHttpGet.Text = "获取成功";
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                //捕获网络异常
+                btnHttpGet.Text = $"{ex.Message},再试一次";
+            }
+            catch(Exception ex)
+            {
+                btnHttpGet.Text = $"{ex.Message},再试一次";
+            }
+            finally
+            {
+                btnHttpGet.Enabled = true;
+            }
+        }
     }
+
+    //class 
 }
